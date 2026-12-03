@@ -36,5 +36,12 @@
     "limiting reactant"
   ],
   "version": "32",
-  "status": "working"
+  "status": "working",
+  "provides": [
+    {
+      "what": "Step-by-step numeric problems with a solution map",
+      "where": "index.html",
+      "use": "Copy the code from index.html (search for \"solution map\")"
+    }
+  ]
 }
