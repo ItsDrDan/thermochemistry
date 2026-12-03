@@ -35,7 +35,7 @@
     "pressure-volume work",
     "limiting reactant"
   ],
-  "version": "32",
+  "version": "33",
   "status": "working",
   "provides": [
     {
