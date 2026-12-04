@@ -625,7 +625,7 @@ a{color:var(--accent-d)}
 </style><script src="https://itsdrdan.github.io/games/track.js" defer></script>
 
 <link rel="stylesheet" href="https://itsdrdan.github.io/games/brand/itsdrdan.css">
-<script src="https://itsdrdan.github.io/games/brand/chemparse.v2.js"></script><script src="https://itsdrdan.github.io/games/brand/tour.v1.js"></script><!-- shared first-time tour (never edited; a change is a new version) --><!-- shared number reading (never edited; a change is a new version) -->
+<script src="https://itsdrdan.github.io/games/brand/chemparse.v2.js"></script><script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script><!-- shared first-time tour (never edited; a change is a new version) --><!-- shared number reading (never edited; a change is a new version) -->
 <script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
 <style>/* sweep 2026-11-05: top bar fits tablet and Canvas widths */@media(max-width:800px){.tb-brand span,.tb-btn span{display:none}}/* Touch targets: at least 44 px on phones (house rule, WCAG 2.2), 2026-11-14. Inline links inside sentences are exempt. */
@@ -1325,17 +1325,16 @@ modeButtons();renderQuest();render();
 (function(){const src=document.querySelector('.intro-mascot').src;document.querySelector('.tb-brand img').src=src;const l=document.createElement('link');l.rel='icon';l.href=src;document.head.appendChild(l);})();
 /* deep link: ?topic=<topic id> opens that topic, as if its card was tapped (CHEM 3A: identify, sensible, latent, explore, challenge; with ?course=1A: basics, energy, calorimetry, hess, formation, enthalpy, advanced) */
 (function(){let t='';try{t=(new URLSearchParams(location.search).get('topic')||'').toLowerCase()}catch{}if(!t||!availableModes().some(m=>m[0]===t))return;mode=t;fresh();$('practice').scrollIntoView({block:'start',behavior:'auto'});})();
-/* v33 first-time tour (games/brand/tour.v1.js): once per device for a new student (no saved progress in either class); never over a
+/* v34 first-time tour (games/brand/tour.v2.js): once per device for a new student (no saved progress in either class); never over a
    ?topic= deep link (Demo Library, textbook); 🧭 Tour replays it. Steps are picked when the tour starts, so only the parts on screen count. */
 (function(){let t='';try{t=new URLSearchParams(location.search).get('topic')||''}catch{}
  const TOUR=[
   ['#course','Pick your class first: <b>CHEM 3A</b> or <b>CHEM 1A</b>. It sets which topics you get.'],
-  ['#modes','Pick a topic. Each card is one kind of problem. <b>Mixed Practice</b> shuffles every topic. <b>10-Question Check</b> ends with a study plan.'],
-  ['#problemDirections','🧭 <b>How to do this topic</b>: the steps for this kind of problem, in order.'],
-  ['#practice .step-card','Each problem goes one <b>step</b> at a time. Read the problem above, then answer this step here.'],
-  ['#practice .actions','<b>Check Step</b> checks your answer. <b>💡 Hint</b> gives a clue, and hints are free. <b>Show Step</b> shows the answer, but then that problem earns no XP.'],
   ['#referenceBtn','📘 <b>Reference</b>: the equations, phase changes, and data tables.'],
-  ['#thermoProgress','Your XP, level, and badges. CHEM 3A and 1A keep separate progress.']];
+  ['#modes .featured','<b>Mixed Practice</b> shuffles every topic. <b>10-Question Check</b> ends with a study plan. Or pick one topic below.'],
+  ['#practice .step-card','Each problem goes one <b>step</b> at a time. Answer this step here. <b>How to do this topic</b> above lists every step.'],
+  ['#practice .actions','<b>Check Step</b> checks it. <b>💡 Hint</b> is free. <b>Show Step</b> shows the answer, but that problem earns no XP.'],
+  ['#thermoProgress','Your XP, level, and badges. Each class keeps its own. Saved on this device.']];
  if(window.ddTour)ddTour.init({id:'thermochemistry',button:'#tourSlot',isNew:()=>!legacyProgress&&['3A','1A'].every(c=>{const s=courseScores[c]||{};return !s.xp&&!s.correct&&!s.assisted}),auto:()=>!t,steps:()=>TOUR.filter(([q])=>{const e=document.querySelector(q);return e&&e.getClientRects().length})});})();
 </script><style>/* Narrow frames (textbook Explore It box, about 328 px on a phone): keep everything inside the width. */@media (max-width:360px){.tb{gap:4px!important;padding:0 6px!important}#course button{padding:6px 8px!important;font-size:.88rem!important;letter-spacing:0!important}.tb-streak{padding:6px 5px!important}.tb-btn{padding:6px 7px!important}.tb-brand img{width:30px!important;height:30px!important}.hx-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.hx-card{min-width:0}.intro h1{font-size:1.55rem!important;overflow-wrap:anywhere}}</style>
 </body></html>
