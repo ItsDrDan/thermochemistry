@@ -307,7 +307,7 @@ summary:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{o
 .fraction span:last-child{padding:0 6px}
 .math{font-family:Cambria,Georgia,serif;font-size:1.07rem;overflow-wrap:anywhere}
 .confetti{position:fixed;top:-30px;pointer-events:none;z-index:5;animation:fall 4.3s ease-in forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+@keyframes fall{to{transform:translateY(calc(var(--ddVh,1vh)*110)) rotate(540deg);opacity:0}}
 .unit-chip{font-weight:800;color:#5765a5}
 .study-note{border-left:4px solid #8e9bd0;padding-left:12px}
 .chart-note{font-size:.82rem;text-align:center;color:var(--muted)}
@@ -420,7 +420,7 @@ summary:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{o
 .bonus-balloon{bottom:-70px;animation-name:xp-balloon-rise;animation-duration:4.8s;animation-timing-function:ease-out}
 .bonus-firework{height:10px;width:10px;border-radius:50%;animation-name:xp-firework-burst;animation-duration:2.5s;animation-iteration-count:2;box-shadow:0 0 6px #e4bf6a}
 @keyframes xp-bonus-pop{from{opacity:0;transform:translateX(-50%) scale(.7)}to{opacity:1;transform:translateX(-50%) scale(1)}}
-@keyframes xp-balloon-rise{from{transform:translate(0,0);opacity:0}12%{opacity:1}to{transform:translate(var(--drift),-120vh);opacity:0}}
+@keyframes xp-balloon-rise{from{transform:translate(0,0);opacity:0}12%{opacity:1}to{transform:translate(var(--drift),calc(var(--ddVh,1vh)*-120));opacity:0}}
 @keyframes xp-firework-burst{0%{transform:translate(0,0) scale(.2);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
 @media(prefers-reduced-motion:reduce){.xp-bonus-banner{animation:none}
 .xp-bonus-piece{display:none}}
@@ -1270,7 +1270,7 @@ function scheduleHeight(){} /* Canvas auto-resize now comes from brand/embed.js 
 try{$('thermoProgress').open=localStorage.getItem('itsdrdan-thermo-progress-panel-v2')!=='closed';}catch{}$('thermoProgress').addEventListener('toggle',()=>{try{localStorage.setItem('itsdrdan-thermo-progress-panel-v2',$('thermoProgress').open?'open':'closed')}catch{}});
 $('quizReport').onclick=e=>{const b=e.target.closest('[data-quiz-practice]');if(b){const topic=b.dataset.quizPractice;endThermoQuiz();mode=topic;fresh();$('practice').scrollIntoView({block:'start',behavior:'auto'});}if(e.target.closest('#retakeThermoQuiz'))startThermoQuiz();};
 
-function thermoBonus(earned){const layer=document.createElement('div');layer.className='xp-bonus-layer';layer.setAttribute('aria-hidden','true');const banner=document.createElement('div');banner.className='xp-bonus-banner';banner.innerHTML='<strong>✨ DOUBLE XP!</strong><span>+'+earned+' XP · Surprise bonus!</span>';layer.append(banner);if(!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches){const fireworks=Math.random()<.5;for(let i=0;i<(fireworks?42:14);i++){const piece=document.createElement('span');piece.className='xp-bonus-piece '+(fireworks?'bonus-firework':'bonus-balloon');piece.style.setProperty('--delay',(Math.random()*1.2)+'s');piece.style.left=(8+Math.random()*84)+'vw';if(fireworks){const angle=i*Math.PI*2/14;piece.style.top=(25+Math.floor(i/14)*20)+'vh';piece.style.left=[25,70,45][Math.floor(i/14)]+'vw';piece.style.setProperty('--dx',Math.cos(angle)*140+'px');piece.style.setProperty('--dy',Math.sin(angle)*140+'px');piece.style.background=['#82b3eb','#efa689','#c9a0de','#86cbaa','#edc260'][i%5];}else{piece.textContent='🎈';piece.style.fontSize=(28+Math.random()*24)+'px';piece.style.setProperty('--drift',(Math.random()*100-50)+'px');}layer.append(piece);}}document.body.append(layer);setTimeout(()=>layer.remove(),6500);}
+function thermoBonus(earned){const layer=document.createElement('div');layer.className='xp-bonus-layer';layer.setAttribute('aria-hidden','true');const banner=document.createElement('div');banner.className='xp-bonus-banner';banner.innerHTML='<strong>✨ DOUBLE XP!</strong><span>+'+earned+' XP · Surprise bonus!</span>';layer.append(banner);if(!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches){const fireworks=Math.random()<.5;for(let i=0;i<(fireworks?42:14);i++){const piece=document.createElement('span');piece.className='xp-bonus-piece '+(fireworks?'bonus-firework':'bonus-balloon');piece.style.setProperty('--delay',(Math.random()*1.2)+'s');piece.style.left=(8+Math.random()*84)+'vw';if(fireworks){const angle=i*Math.PI*2/14;piece.style.top=(25+Math.floor(i/14)*20)*(window.ddView&&ddView.screen?ddView.screen().height:innerHeight)/100+'px';piece.style.left=[25,70,45][Math.floor(i/14)]+'vw';piece.style.setProperty('--dx',Math.cos(angle)*140+'px');piece.style.setProperty('--dy',Math.sin(angle)*140+'px');piece.style.background=['#82b3eb','#efa689','#c9a0de','#86cbaa','#edc260'][i%5];}else{piece.textContent='🎈';piece.style.fontSize=(28+Math.random()*24)+'px';piece.style.setProperty('--drift',(Math.random()*100-50)+'px');}layer.append(piece);}}document.body.append(layer);setTimeout(()=>layer.remove(),6500);}
 
 if(legacyProgress?.correct){$('legacyProgressNote').hidden=false;$('legacyProgressNote').textContent='Previous shared progress: '+legacyProgress.correct+' completed problems ('+(legacyProgress.correct*20)+' XP). It is retained on this device as a legacy record, not assigned to either course because its course history was not recorded.';}
 
