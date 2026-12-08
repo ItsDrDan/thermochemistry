@@ -3,6 +3,7 @@
 <title>Thermochemistry • Dr. Dan</title>
 <meta name="description" content="Thermochemistry practice for CHEM 3A and CHEM 1A: phase changes, q = mcΔT, q = nΔH, heating curves, calorimetry, Hess's law, formation enthalpies and enthalpy stoichiometry.">
 <style>
+html{touch-action:manipulation}
 :root{
  --bg:#f5f6fb;--surface:#fff;--ink:#1f2a44;--muted:#5d6883;--faint:#8a93ab;--line:#e3e6f0;--line2:#d5d9e8;
  --accent:#4b57d1;--accent-d:#3c47b8;--accent-soft:#eef0fe;--mint:#e8f6ef;--mint-ink:#23704f;--mint-line:#a9d9c2;
@@ -15,7 +16,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topbar) + 12px)}
 *{transition:none!important;animation:none!important}}
 body{margin:0;background:linear-gradient(180deg,#eef0fb 0,var(--bg) 340px);color:var(--ink);font:16.5px/1.55 var(--font);-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 button:disabled{cursor:default;opacity:.55}
 :focus-visible{outline:3px solid #6b77e6;outline-offset:2px}
 [hidden],.hidden{display:none!important}
