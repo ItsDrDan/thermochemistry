@@ -477,6 +477,7 @@ a{color:var(--accent-d)}
 .feature.mixed{--fa:#7d8ce0;--fb:#e5e9ff}.feature.check{--fa:#e0b23c;--fb:#fff3cf}.feature.advanced{--fa:#e47b5c;--fb:#ffe6dc}
 .feature.active b::after,.pick.unit.active b::after{content:" ✓";color:var(--accent-d)}
 #modes .picker.units{margin-bottom:0}
+.feature.explore{--fa:#6fb3b3;--fb:#e3f5f5}#modes>.dd-group:first-child{margin-top:0}
 .pick.unit{min-height:76px}
 /* play panel */
 .play-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -1306,9 +1307,13 @@ const MODE_BLURB={mixed:'Every topic, shuffled. The best way to study!',quiz:'10
 const modeName=t=>String(t).replace(/^[^A-Za-z0-9]+\s*/,'');
 modeButtons=function(){const list=availableModes(),finalIDs=course==='1A'?['mixed','advanced']:['mixed'];
  const practice=list.filter(m=>!finalIDs.includes(m[0])),finals=finalIDs.map(id=>list.find(m=>m[0]===id));finals.push(['quiz','🏆 10-Question Check',course==='1A'?'Skill Check prep · 10 questions + study plan':'10 questions + a study plan']);
- const feat=([id,title,cap])=>{const [ic]=MODE_LOOK[id]||['✦'];return '<button type="button" class="feature mode '+(id==='quiz'?'check':id)+(mode===id?' active':'')+'" data-mode="'+id+'" aria-pressed="'+(mode===id)+'"><img class="f-ico" src="assets/menu/mode-'+id+'.webp" width="62" height="62" alt="" aria-hidden="true"><span><b>'+esc(modeName(title))+'</b><small>'+esc(id==='quiz'?cap:MODE_BLURB[id]||cap)+'</small></span></button>';};
+ const newbie=!score.xp&&!score.correct&&!score.assisted;
+ const feat=([id,title,cap])=>{const [ic]=MODE_LOOK[id]||['✦'];return '<button type="button" class="feature mode '+(id==='quiz'?'check':id)+(mode===id?' active':'')+'" data-mode="'+id+'" aria-pressed="'+(mode===id)+'"><img class="f-ico" src="assets/menu/mode-'+id+'.webp" width="62" height="62" alt="" aria-hidden="true"><span><b>'+esc(modeName(title))+(id==='explore'&&newbie?'<span class="dd-start">Start here</span>':'')+'</b><small>'+esc(id==='quiz'?cap:MODE_BLURB[id]||cap)+'</small></span></button>';};
  const card=([id,title,cap])=>{const [ic,ma,mb]=MODE_LOOK[id]||['✦','#8a9be0','#eef0fe'];return '<button type="button" class="pick unit mode'+(mode===id?' active':'')+'" data-mode="'+id+'" aria-pressed="'+(mode===id)+'" style="--ma:'+ma+';--mb:'+mb+'"><img class="ico" src="assets/menu/mode-'+id+'.webp" width="46" height="46" alt="" aria-hidden="true"><span class="ptxt"><b>'+esc(modeName(title))+'</b><small>'+esc(cap)+'</small></span></button>';};
- $('modes').innerHTML='<div class="featured">'+finals.map(feat).join('')+'</div><div class="divider"><span>or practice one topic</span></div><div class="picker units">'+practice.map(card).join('')+'</div>';};
+ /* learning order (button standard 2026-12-08): Learn → Practice → Test yourself; ids, data-mode keys and ?topic= links unchanged.
+    Learn = Heat Explorer (CHEM 3A only, so CHEM 1A starts at Practice); Practice = Mixed (+ 1A Challenge) and one topic; Test yourself = 10-Question Check. */
+ const learn=practice.filter(m=>m[0]==='explore'),topics=practice.filter(m=>m[0]!=='explore'),mix=finals.filter(m=>m[0]!=='quiz'),test=finals.filter(m=>m[0]==='quiz');let g=0;const grp=t=>'<h3 class="dd-group"><i>'+(++g)+'</i>'+t+'</h3>';
+ $('modes').innerHTML=(learn.length?grp('Learn')+'<div class="featured">'+learn.map(feat).join('')+'</div>':'')+grp('Practice')+'<div class="featured">'+mix.map(feat).join('')+'</div><div class="divider"><span>or practice one topic</span></div><div class="picker units">'+topics.map(card).join('')+'</div>'+grp('Test yourself')+'<div class="featured">'+test.map(feat).join('')+'</div>';};
 /* top bar + progress row mirror the course score */
 const RANK_ICONS=['🌱','🔥','⚡','🏅','🏆'],RANK_NAMES=['Heat Explorer','Energy Apprentice','Thermal Trailblazer','Enthalpy Hero','Thermochemistry Champion'];
 const baseRenderQuest=renderQuest;renderQuest=function(){baseRenderQuest();const xp=score.xp??score.correct*20,level=Math.floor(xp/100)+1,k=Math.min(level-1,RANK_NAMES.length-1);
@@ -1356,7 +1361,7 @@ modeButtons();renderQuest();render();
  const TOUR=[
   ['#course','Pick your class first: <b>CHEM 3A</b> or <b>CHEM 1A</b>. It sets which topics you get.'],
   ['#referenceBtn','📘 <b>Reference</b>: the equations, phase changes, and data tables.'],
-  ['#modes .featured','<b>Mixed Practice</b> shuffles every topic. <b>10-Question Check</b> ends with a study plan. Or pick one topic below.'],
+  ['#modes','Topics go in learning order. <b>Learn</b>: <b>Heat Explorer</b> (CHEM 3A). <b>Practice</b>: <b>Mixed Practice</b> shuffles every topic, or pick one topic. <b>Test yourself</b>: the <b>10-Question Check</b> ends with a study plan.'],
   ['#practice .step-card','Each problem goes one <b>step</b> at a time. Answer this step here. <b>How to do this topic</b> above lists every step.'],
   ['#practice .actions','<b>Check Step</b> checks it. <b>💡 Hint</b> is free. <b>👀 Show step</b> shows the answer, but that problem earns no XP. When the last step is done, <b>Next question →</b> shows up under your work.'],
   ['#new','Want a different problem? Tap <b>Skip ↻</b>.'],
