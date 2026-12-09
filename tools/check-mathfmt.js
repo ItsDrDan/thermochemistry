@@ -82,5 +82,6 @@ for (const course of ['3A', '1A']) {
 /* Reference sheet boxes (the page runs mT on each .formula once) */
 for (const m of html.matchAll(/<div class="formula">([\s\S]*?)<\/div>/g)) T(m[1], 'Reference');
 ok(R('mD')('<div class="math">ΔT = q/(mc)</div>').includes('<i class="dd-v">m</i><i class="dd-v">c</i>'), 'q/(mc): m and c not italic');
+ok(/<i class="dd-v">q<\/i><sub>1<\/sub>/.test(R('mD')(R('notationHTML')('<div class="math">q1 = 5.0 kJ</div>'))) && /<i class="dd-v">T<\/i><sub>f<\/sub>/.test(R('mT')(R('notationHTML')('Find Tf − Ti.'))), 'q₁ / T_f: the variable before a subscript is not italic');
 console.log(`${made} questions (3A + 1A, every topic), ${rxn} reaction boxes: ${checks} checks, ${fails} failed`);
 process.exit(fails ? 1 : 0);

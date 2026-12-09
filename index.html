@@ -785,7 +785,9 @@ const frac=(a,b)=>'<span class="fraction"><span>'+a+'</span><span>'+b+'</span></
    P and C are italic only as variables (PΔV, P_ext, C_cal, C = mc), never in a formula such as P₄ or C₂H₆.
    mT = titles, stories, prompts, labels, options, hints; mD = worked steps, feedback and reaction boxes. Run after notationHTML(). */
 if(window.ddMath)ddMath.config({vars:['q','m','c','w','n','x','T'],delta:'HUTVE',coef:['x','n']});
-const mVar=h=>String(h).replace(/(^|[^A-Za-z>])P(?=Δ|<sub>ext<\/sub>)/g,(m,a)=>a+ddMath.v('P')).replace(/(^|[^A-Za-z>])C(?=<sub>(?:cal|total)<\/sub>|Δ| = mc)/g,(m,a)=>a+ddMath.v('C'));
+const mVar=h=>String(h).replace(/(^|[^A-Za-z>])P(?=Δ|<sub>ext<\/sub>)/g,(m,a)=>a+ddMath.v('P')).replace(/(^|[^A-Za-z>])C(?=<sub>(?:cal|total)<\/sub>|Δ| = mc)/g,(m,a)=>a+ddMath.v('C'))
+ /* mathfmt (6940e0b) leaves a letter before <sub> or next to "/" upright: q<sub>1</sub>, T<sub>f</sub>, q/(mc) are variables here */
+ .replace(/(^|[^A-Za-z0-9])([qT])(?=<sub>)/g,(m,a,x)=>a+ddMath.v(x)).replace(/(^|[^A-Za-z0-9])q(?=\/)/g,(m,a)=>a+ddMath.v('q')).replace(/\/\(mc\)/g,'/('+ddMath.v('m')+ddMath.v('c')+')');
 const mT=h=>window.ddMath&&h?ddMath.ts(mVar(h)):h;
 /* one worked-math line: each sentence that is an equation (or continues one: "× 1000 J/kJ = …", or starts with a negative number or a labeled variable such as q_total) becomes a centered line */
 const isRxn=t=>/ (→|⇌) /.test(t)&&!/[=:;]/.test(t)&&!/[a-z]{3,}/.test(t.replace(/\((?:s|l|g|aq)\)/g,''));
