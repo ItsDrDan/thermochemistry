@@ -793,7 +793,9 @@ const mVar=h=>String(h).replace(/(^|[^A-Za-z>])P(?=Δ|<sub>ext<\/sub>)/g,(m,a)=>
 const mT=h=>window.ddMath&&h?ddMath.ts(mVar(h)):h;
 /* one worked-math line: each sentence that is an equation (or continues one: "× 1000 J/kJ = …", or starts with a negative number or a labeled variable such as q_total) becomes a centered line */
 const isRxn=t=>/ (→|⇌) /.test(t)&&!/[=:;]/.test(t)&&!/[a-z]{3,}/.test(t.replace(/\((?:s|l|g|aq)\)/g,''));
-const mLine=ln=>ln.split(/(?<=[.;])\s+(?=\S)/).map(p=>{const t=p.replace(/<[^>]*>/g,'').trim();const t2=p.replace(/<sub>[^<]*<\/sub>/g,'').replace(/<[^>]*>/g,'').trim();return isRxn(t)||(/^([=×] |[-−]\d)/.test(t)||/^[A-Za-z]<sub>[^<]*<\/sub> = /.test(p.trim()))&&/ = /.test(t)&&!/[A-Za-z]{4,}/.test(t2)?ddMath.eq(ddMath.ts(mVar(p.replace(/\.\s*$/,'')))):ddMath.disp(mVar(p));}).join(' ');
+/* mCut(s) = s.split at the spaces after "." or ";" (written without a regex lookbehind: iOS Safari < 16.4 cannot parse one) */
+const mCut=s=>{const out=[],re=/[.;]\s+(?=\S)/g;let last=0,m;while((m=re.exec(s))){out.push(s.slice(last,m.index+1));last=re.lastIndex}out.push(s.slice(last));return out};
+const mLine=ln=>mCut(ln).map(p=>{const t=p.replace(/<[^>]*>/g,'').trim();const t2=p.replace(/<sub>[^<]*<\/sub>/g,'').replace(/<[^>]*>/g,'').trim();return isRxn(t)||(/^([=×] |[-−]\d)/.test(t)||/^[A-Za-z]<sub>[^<]*<\/sub> = /.test(p.trim()))&&/ = /.test(t)&&!/[A-Za-z]{4,}/.test(t2)?ddMath.eq(ddMath.ts(mVar(p.replace(/\.\s*$/,'')))):ddMath.disp(mVar(p));}).join(' ');
 /* a long sum or reaction in a centered line may also wrap before a "+" or the reaction arrow on a phone (never inside a number or a
    parenthesis), so a Hess's law sum or a 4-term reaction never pushes the worked box wider than the screen */
 function mWrap(h){const O='<span class="dd-nw">';let out='',i=0,j;while((j=h.indexOf(O,i))>=0){out+=h.slice(i,j);let d=0,k=j,m;const re=/<(\/?)span\b[^>]*>/g;re.lastIndex=j;while((m=re.exec(h))){d+=m[1]?-1:1;if(!d){k=re.lastIndex;break;}}
