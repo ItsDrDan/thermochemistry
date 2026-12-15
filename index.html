@@ -624,6 +624,24 @@ a{color:var(--accent-d)}
 .hx-scale span:first-child{color:#5b6cc0}
 @media(max-width:680px){.hx-scale{height:105px}}
 
+
+/* Desktop layout (1100 px and wider). Phones and tablets are unchanged. */
+@media(min-width:1100px){
+#modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:14px}
+#modes>*{grid-column:1/-1;min-width:0}
+#modes>h3.dd-group{grid-row:1;margin:6px 0}
+#modes>.featured{grid-row:2;margin-top:0}
+#modes>.g-learn{grid-column:1}
+#modes>.g-prac{grid-column:2}
+#modes>.g-test{grid-column:3}
+#modes:not(:has(.g-learn))>.g-prac{grid-column:1/3}
+#practice:not(.hess-step):has(.question :is(svg,canvas,table,img,figure)){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(16,auto) 1fr;column-gap:24px;align-items:start}
+#practice:not(.hess-step):has(.question :is(svg,canvas,table,img,figure))>*{grid-column:2;min-width:0}
+#practice:not(.hess-step):has(.question :is(svg,canvas,table,img,figure))>.play-head{grid-column:1/-1;grid-row:1}
+#practice:not(.hess-step):has(.question :is(svg,canvas,table,img,figure))>.tag-row{grid-column:1/-1;grid-row:2}
+#practice:not(.hess-step):has(.question :is(svg,canvas,table,img,figure))>#stepProgress{grid-column:1/-1;grid-row:3}
+#practice:not(.hess-step):has(.question :is(svg,canvas,table,img,figure))>.question{grid-column:1;grid-row:4/18;margin-top:0}
+}
 </style><script src="https://itsdrdan.github.io/games/track.js" defer></script>
 
 <link rel="stylesheet" href="https://itsdrdan.github.io/games/brand/itsdrdan.css">
@@ -1337,8 +1355,8 @@ modeButtons=function(){const list=availableModes(),finalIDs=course==='1A'?['mixe
  const card=([id,title,cap])=>{const [ic,ma,mb]=MODE_LOOK[id]||['✦','#8a9be0','#eef0fe'];return '<button type="button" class="pick unit mode'+(mode===id?' active':'')+'" data-mode="'+id+'" aria-pressed="'+(mode===id)+'" style="--ma:'+ma+';--mb:'+mb+'"><img class="ico" src="assets/menu/mode-'+id+'.webp" width="46" height="46" alt="" aria-hidden="true"><span class="ptxt"><b>'+esc(modeName(title))+'</b><small>'+esc(cap)+'</small></span></button>';};
  /* learning order (button standard 2026-12-08): Learn → Practice → Test yourself; ids, data-mode keys and ?topic= links unchanged.
     Learn = Heat Explorer (CHEM 3A only, so CHEM 1A starts at Practice); Practice = Mixed (+ 1A Challenge) and one topic; Test yourself = 10-Question Check. */
- const learn=practice.filter(m=>m[0]==='explore'),topics=practice.filter(m=>m[0]!=='explore'),mix=finals.filter(m=>m[0]!=='quiz'),test=finals.filter(m=>m[0]==='quiz');let g=0;const grp=t=>'<h3 class="dd-group"><i>'+(++g)+'</i>'+t+'</h3>';
- $('modes').innerHTML=(learn.length?grp('Learn')+'<div class="featured">'+learn.map(feat).join('')+'</div>':'')+grp('Practice')+'<div class="featured">'+mix.map(feat).join('')+'</div><div class="divider"><span>or practice one topic</span></div><div class="picker units">'+topics.map(card).join('')+'</div>'+grp('Test yourself')+'<div class="featured">'+test.map(feat).join('')+'</div>';};
+ const learn=practice.filter(m=>m[0]==='explore'),topics=practice.filter(m=>m[0]!=='explore'),mix=finals.filter(m=>m[0]!=='quiz'),test=finals.filter(m=>m[0]==='quiz');let g=0;const grp=(t,c)=>'<h3 class="dd-group g-'+c+'"><i>'+(++g)+'</i>'+t+'</h3>';
+ $('modes').innerHTML=(learn.length?grp('Learn','learn')+'<div class="featured g-learn">'+learn.map(feat).join('')+'</div>':'')+grp('Practice','prac')+'<div class="featured g-prac">'+mix.map(feat).join('')+'</div><div class="divider"><span>or practice one topic</span></div><div class="picker units">'+topics.map(card).join('')+'</div>'+grp('Test yourself','test')+'<div class="featured g-test">'+test.map(feat).join('')+'</div>';};
 /* top bar + progress row mirror the course score */
 const RANK_ICONS=['🌱','🔥','⚡','🏅','🏆'],RANK_NAMES=['Heat Explorer','Energy Apprentice','Thermal Trailblazer','Enthalpy Hero','Thermochemistry Champion'];
 const baseRenderQuest=renderQuest;renderQuest=function(){baseRenderQuest();const xp=score.xp??score.correct*20,level=Math.floor(xp/100)+1,k=Math.min(level-1,RANK_NAMES.length-1);
