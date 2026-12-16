@@ -637,13 +637,11 @@ a{color:var(--accent-d)}
 #modes>.g-prac{grid-column:2}
 #modes>.g-test{grid-column:3}
 #modes:not(:has(.g-learn))>.g-prac{grid-column:1/3}
-#practice:not(.hess-step):has(.question :is(svg,canvas,table,img,figure)){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(16,auto) 1fr;column-gap:24px;align-items:start}
-#practice:not(.hess-step):has(.question :is(svg,canvas,table,img,figure))>*{grid-column:2;min-width:0}
-#practice:not(.hess-step):has(.question :is(svg,canvas,table,img,figure))>.play-head{grid-column:1/-1;grid-row:1}
-#practice:not(.hess-step):has(.question :is(svg,canvas,table,img,figure))>.tag-row{grid-column:1/-1;grid-row:2}
-#practice:not(.hess-step):has(.question :is(svg,canvas,table,img,figure))>#stepProgress{grid-column:1/-1;grid-row:3}
-#practice:not(.hess-step):has(.question :is(svg,canvas,table,img,figure))>.question{grid-column:1;grid-row:4/18;margin-top:0}
+/* the play card uses the shared .dd-split rules (itsdrdan.css); it stays one column unless the question has a figure, and on Hess steps */
+#practice.dd-split:not(:has(.question :is(svg,canvas,table,img,figure))),#practice.dd-split.hess-step{display:block}
+#practice.dd-split:not(:has(.question :is(svg,canvas,table,img,figure))) .question,#practice.dd-split.hess-step .question{position:static}
 }
+
 </style><script src="https://itsdrdan.github.io/games/track.js" defer></script>
 
 <link rel="stylesheet" href="https://itsdrdan.github.io/games/brand/itsdrdan.css">
@@ -690,12 +688,12 @@ img.f-ico,.pick.unit img.ico{background:none!important;box-shadow:none!important
  <ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Pick your class</span></li><li><i>2</i><span>Pick a <b>topic</b></span></li><li><i>3</i><span>Solve one <b>step</b> at a time</span></li></ol>
  <div class="dd-help"><div id="tourSlot"></div><details class="dd-tips"><summary>More tips</summary><ul><li><b>Mixed Practice</b> shuffles every topic. The <b>10-Question Check</b> ends with a study plan. Or pick one topic.</li><li>Each problem goes one <b>step</b> at a time. <b>📋 How to do this topic</b> lists every step.</li><li><b>💡 Hint</b> is free. <b>👀 Show step</b> shows that step's answer, but the problem earns no XP.</li><li><b>Skip ↻</b> gives you a different problem.</li><li>📘 <b>Reference</b> at the top has the equations, phase changes, and data tables.</li></ul></details></div>
  <section id="modes" aria-label="Practice topics"></section>
- <main class="panel" id="practice" tabindex="-1">
-  <div class="play-head"><h2 class="play-title"><span id="modeCaption"></span></h2><button type="button" id="new" class="dd-btn-quiet">Skip ↻</button></div>
-  <div class="tag-row"><span id="badge"></span></div>
-  <div class="step-progress" id="stepProgress" role="progressbar" aria-label="Completed problem steps" aria-valuemin="0" aria-valuenow="0" aria-valuemax="1"><div id="stepProgressFill"></div></div>
+ <main class="panel dd-split" id="practice" tabindex="-1" style="--dd-left-row:4;--dd-cols:minmax(0,1fr) minmax(0,1fr)">
+  <div class="play-head dd-split-full"><h2 class="play-title"><span id="modeCaption"></span></h2><button type="button" id="new" class="dd-btn-quiet">Skip ↻</button></div>
+  <div class="tag-row dd-split-full"><span id="badge"></span></div>
+  <div class="step-progress dd-split-full" id="stepProgress" role="progressbar" aria-label="Completed problem steps" aria-valuemin="0" aria-valuenow="0" aria-valuemax="1"><div id="stepProgressFill"></div></div>
   <div id="challengeNotice" class="challenge-notice" hidden><strong>🔥 Challenge problem</strong><span>This one has several steps. Take them one at a time.</span></div>
-  <section class="question"><h3 id="questionTitle"></h3><p class="story" id="story"></p><section id="questionData" class="question-data" hidden aria-label="Given reference data"></section><div id="visual"></div></section>
+  <section class="question dd-split-left"><h3 id="questionTitle"></h3><p class="story" id="story"></p><section id="questionData" class="question-data" hidden aria-label="Given reference data"></section><div id="visual"></div></section>
   <section id="hessBoard" class="hess-board" hidden aria-label="Interactive Hess reaction cards"></section>
   <section id="formationLookup" class="lookup-panel" hidden><h3>📖 Find the values in the formation-data table</h3><p>Find each formula and physical state. Copy <b>ΔH<sup>°</sup><sub>f</sub> in kJ/mol</b> from the first number column.</p><p><a href="https://openstax.org/books/chemistry-2e/pages/g-standard-thermodynamic-properties-for-selected-substances" target="_blank" rel="noopener">Open the full OpenStax table in a new tab ↗</a></p><iframe id="formationFrame" title="OpenStax Appendix G: standard thermodynamic properties" loading="lazy" style="width:100%;height:480px;border:1px solid var(--line2);border-radius:12px;background:#fff"></iframe><p class="small">Blank? Use the link above.</p></section>
   <details class="topic-directions" id="problemDirections"><summary>📋 How to do this topic</summary><div class="directions" id="directions"></div></details>
